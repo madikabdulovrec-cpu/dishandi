@@ -291,6 +291,8 @@
   /* Строка про праздники (.hol) видна до 02.01.2027 23:59 по Алматы (UTC+5), потом скрывается сама.
      Проверка стоит в <head>, до отрисовки страницы, поэтому вёрстка не прыгает. */
   if (Date.now() >= Date.UTC(2027, 0, 2, 19, 0, 0)) document.documentElement.classList.add('hol-off');
+  /* Так же строка про 31 декабря у итога калькулятора (.calc-dec31), но до 31.12.2026 23:59. */
+  if (Date.now() >= Date.UTC(2026, 11, 31, 19, 0, 0)) document.documentElement.classList.add('dec31-off');
 </script>
 
 <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
@@ -544,7 +546,7 @@ section + section {
   color: var(--cream);
   text-shadow: 0 1px 14px rgba(15, 10, 8, 0.75);
 }
-.hol::before {
+.hol::before, .calc-dec31::before {
   content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
   margin-right: 10px; vertical-align: 1px;
   background: var(--gold); box-shadow: 0 0 0 4px rgba(217, 183, 121, 0.18);
@@ -837,6 +839,13 @@ section + section {
 .calc-res-per { font-size: 26px; font-weight: 300; color: var(--cream); line-height: 1; }
 .calc-res-per small { font-size: 14px; color: var(--muted); font-weight: 400; }
 .calc-res-row .btn { margin-left: auto; }
+/* 31 декабря цена своя, калькулятор считает по обычной: строка стоит под итогом, на телефоне - перед кнопкой.
+   С 01.01.2027 скрывается классом dec31-off из <head> */
+.calc-dec31 {
+  order: 1; flex-basis: 100%; margin-top: -24px;
+  font-size: 15px; line-height: 1.55; color: var(--cream);
+}
+.dec31-off .calc-dec31 { display: none; }
 @media (max-width: 900px) {
   .calc-tabs { grid-template-columns: repeat(2, 1fr); }
 }
@@ -845,6 +854,7 @@ section + section {
   .calc-res-row { gap: 24px; }
   .calc-res-total { font-size: 34px; }
   .calc-res-row .btn { margin-left: 0; width: 100%; justify-content: center; }
+  .calc-dec31 { order: 0; margin-top: -8px; }
 }
 
 /* ---------- ATMOSPHERE / GALLERY ---------- */
@@ -1512,6 +1522,7 @@ section + section {
             <div class="calc-res-lbl">На человека</div>
             <div class="calc-res-per"><span id="calc-per">60 000</span> <small>₸</small></div>
           </div>
+          <p class="calc-dec31">31&nbsp;декабря любая программа&nbsp;— 100&nbsp;000&nbsp;₸ с&nbsp;гостя</p>
           <a href="https://wa.me/77070320577?text=Здравствуйте!%20хочу%20забронировать%20DiShandi%20SPA.%20Сколько%20нас%20и%20на%20какой%20день:%20" class="btn btn-primary" id="calc-wa">Забронировать →</a>
         </div>
       </div>
