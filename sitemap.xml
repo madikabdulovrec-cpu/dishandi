@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dishandi.kz/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://dishandi.kz/img/banya-kok-tobe-almaty.jpg</image:loc></image:image>
     <image:image><image:loc>https://dishandi.kz/img/chan-vid-na-almaty-962.jpg</image:loc></image:image>
     <image:image><image:loc>https://dishandi.kz/img/komnata-otdyha-yurta-1280.jpg</image:loc></image:image>
@@ -12,5 +12,12 @@
     <image:image><image:loc>https://dishandi.kz/img/drova-i-travy-960.jpg</image:loc></image:image>
     <image:image><image:loc>https://dishandi.kz/img/zakat-nad-almaty-941.jpg</image:loc></image:image>
     <image:image><image:loc>https://dishandi.kz/img/territoriya-dishandi-kok-tobe.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://dishandi.kz/banya-almaty/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image><image:loc>https://dishandi.kz/img/banya-kok-tobe-almaty.jpg</image:loc></image:image>
+    <image:image><image:loc>https://dishandi.kz/img/parnaya-russkoy-bani-960.jpg</image:loc></image:image>
+    <image:image><image:loc>https://dishandi.kz/img/goryachiy-chan-almaty-960.jpg</image:loc></image:image>
   </url>
 </urlset>

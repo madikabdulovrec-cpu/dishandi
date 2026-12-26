@@ -1278,6 +1278,8 @@ section + section {
   .rules-inner { padding: 36px 20px; }
   .cta-banner { padding: 58px 0; }
   .atmosphere-grid { grid-template-rows: repeat(3, 168px); gap: 12px; }
+  /* лента отзывов - вровень с полями 16 px, иначе страница шире экрана на 4 px */
+  .rv-list { margin: 0 -16px; padding: 0 16px 8px; }
 }
 </style>
 </head>
@@ -1676,6 +1678,7 @@ section + section {
           <li><a href="#how">Как проходит</a></li>
           <li><a href="#programs">Программы</a></li>
           <li><a href="#atmosphere">Фото</a></li>
+          <li><a href="/banya-almaty/">Баня в&nbsp;Алматы вместо сауны</a></li>
         </ul>
       </div>
       <div>
@@ -1858,10 +1861,14 @@ document.querySelectorAll('a[href^="tel:"]').forEach(a => {
 </script>
 
 <script>
-// ===== Источник из ИИ-ассистента (ChatGPT и др.) -> пометка в сообщении WhatsApp =====
-// ChatGPT добавляет к ссылкам utm_source=chatgpt.com, а его приложение часто не передаёт
-// referrer, поэтому проверяем и метку, и сайт-источник. Источник помним 30 дней: человек
-// может вернуться позже, набрав адрес вручную, - пометка всё равно останется.
+// ===== Откуда пришёл гость -> пометка «(источник: …)» в сообщении WhatsApp =====
+// Проверяем сверху вниз: реклама Google (тема - по ключевой фразе из utm_term), ИИ-ассистенты,
+// 2ГИС, Instagram, Яндекс, поиск Google. ChatGPT добавляет к ссылкам utm_source=chatgpt.com,
+// а его приложение часто не передаёт referrer, поэтому смотрим и метки, и сайт-источник.
+// Источник помним 30 дней (ключ dsh_ai_src, формат {n, t}): человек может вернуться позже,
+// набрав адрес вручную, - пометка останется. Новый явный источник заменяет сохранённый,
+// переход между страницами dishandi.kz источником не считается.
+// Тот же код стоит в banya-almaty/index.html - меняете здесь, поменяйте и там.
 (function () {
   var AI = [
     { re: /chatgpt|openai/i, name: 'ChatGPT' },
@@ -1870,16 +1877,50 @@ document.querySelectorAll('a[href^="tel:"]').forEach(a => {
     { re: /copilot/i, name: 'Copilot' },
     { re: /claude|anthropic/i, name: 'Claude' }
   ];
+  // тема рекламы по utm_term, первое совпадение; '' - без темы
+  var TOPICS = [
+    [/сакск/, 'сакская'],
+    [/двоих|романт/, 'на двоих'],
+    [/семейн/, 'семейная'],
+    [/саун|sauna/, 'сауна'],
+    [/сертификат/, 'сертификат'],
+    [/корпорат|рожд|праздн/, 'праздник'],
+    [/dishandi|дишанди/, ''],
+    [/бан|banya/, 'баня'],
+    [/спа|spa/, 'спа']
+  ];
   var KEY = 'dsh_ai_src', TTL = 30 * 24 * 3600 * 1000;
   var DEF = 'Здравствуйте! хочу забронировать DiShandi SPA.';
 
+  function topic(term) {
+    term = String(term || '').toLowerCase();
+    for (var i = 0; term && i < TOPICS.length; i++) {
+      if (TOPICS[i][0].test(term)) return TOPICS[i][1];
+    }
+    return '';
+  }
+
   function detect() {
-    var src = '', ref = '';
-    try { src = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) {}
-    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var q = null, ref = '';
+    try { q = new URLSearchParams(location.search); } catch (e) {}
+    function param(k) { return (q && q.get(k)) || ''; }
+    var src = param('utm_source').toLowerCase(), medium = param('utm_medium').toLowerCase();
+    try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
+    if (ref === location.hostname || /(^|\.)dishandi\.kz$/.test(ref)) ref = '';
+
+    if (param('gclid') || param('gbraid') || param('wbraid') || param('gad_source') ||
+        (src === 'google' && medium === 'cpc')) {
+      var t = topic(param('utm_term'));
+      return t ? 'Google, ' + t : 'Google';
+    }
     for (var i = 0; i < AI.length; i++) {
       if ((src && AI[i].re.test(src)) || (ref && AI[i].re.test(ref))) return AI[i].name;
     }
+    if (src.indexOf('2gis') !== -1 || /(^|\.)2gis\./.test(ref)) return '2ГИС';
+    // Instagram сам дописывает к ссылке в профиле utm_source=ig
+    if (src === 'instagram' || src === 'ig' || /(^|\.)instagram\.com$/.test(ref)) return 'Instagram';
+    if (/(^|\.)ya\.ru$/.test(ref) || /(^|\.)yandex\./.test(ref)) return 'Яндекс';
+    if (/(^|\.)google\./.test(ref)) return 'поиск Google';
     return '';
   }
 

@@ -3,6 +3,6 @@ User-agent: *
 Allow: /
 
 # Яндекс: рекламные метки в адресе не создают дублей страницы
-Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&gbraid&wbraid&gad_source&gad_campaignid&fbclid /
 
 Sitemap: https://dishandi.kz/sitemap.xml
