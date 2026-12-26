@@ -30,8 +30,13 @@
 <meta name="twitter:image" content="https://dishandi.kz/img/og-dishandi-spa.jpg" />
 
 <script>
-  /* js - плавающие кнопки появляются после первого экрана */
-  document.documentElement.classList.add('js');
+  /* js - плавающие кнопки появляются после первого экрана;
+     hol-off - строка про праздники (.hol) скрывается после 02.01.2027 23:59 по Алматы (UTC+5).
+     Проверка стоит в <head>, до отрисовки страницы, поэтому вёрстка не прыгает. */
+  (function (d) {
+    d.classList.add('js');
+    if (Date.now() >= Date.UTC(2027, 0, 2, 19, 0, 0)) d.classList.add('hol-off');
+  })(document.documentElement);
 </script>
 
 <!-- Schema.org: страница, хлебные крошки и вопросы - для Google, Яндекса и ИИ-ассистентов -->
@@ -262,7 +267,15 @@ section + section {
 .hero-price b { font-size: 22px; font-weight: 500; line-height: 1.25; color: var(--gold-bright); white-space: nowrap; }
 .cta-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cta-pair .btn { padding-left: 12px; padding-right: 12px; }
-.hero-rating { margin-top: 12px; font-size: 14px; color: var(--muted); }
+/* Строка про праздники; после 02.01.2027 скрывается классом hol-off из <head> */
+.hol { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--cream); }
+.hol::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  margin-right: 10px; vertical-align: 1px;
+  background: var(--gold); box-shadow: 0 0 0 4px rgba(217, 183, 121, 0.18);
+}
+.hol-off .hol { display: none; }
+.hero-rating { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .hero-rating b { color: var(--cream); font-weight: 600; }
 .hero-rating .star { color: var(--gold); }
 .hero-rating a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
@@ -466,6 +479,7 @@ section + section {
         <a href="https://wa.me/77070320577?text=Здравствуйте!%20хочу%20забронировать%20DiShandi%20SPA." class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
         <a href="tel:+77070320577" class="btn btn-ghost"><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg>Позвонить</a>
       </div>
+      <p class="hol">31&nbsp;декабря, 1&nbsp;и&nbsp;2&nbsp;января работаем. 31&nbsp;декабря любая программа 100&nbsp;000&nbsp;₸ с&nbsp;гостя</p>
       <p class="hero-rating"><span class="star">★</span> <b>4,9</b> в&nbsp;2ГИС по&nbsp;107 оценкам&nbsp;· <a href="#otzyvy">отзывы</a></p>
     </div>
   </div>
